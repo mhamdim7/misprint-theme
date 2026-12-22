@@ -1,0 +1,62 @@
+
+/* ==========================================================================
+   Misprint — signature rules for apps (GTK 3 and GTK 4)
+   Colors come from the @define-color blocks build.py writes above this.
+   ========================================================================== */
+
+/* Suggested actions: a pink slab, the blue plate a hair out of register */
+button.suggested-action:not(.flat) {
+  color: @accent_fg_color;
+  background-image: none;
+  background-color: @accent_bg_color;
+  box-shadow: 2px 2px 0 @misprint_offset;
+}
+button.suggested-action:not(.flat):hover {
+  background-color: @misprint_pink_hi;
+}
+button.suggested-action:not(.flat):active,
+button.suggested-action:not(.flat):checked {
+  background-color: @misprint_pink_deep;
+  box-shadow: 1px 1px 0 @misprint_offset;
+}
+button.suggested-action:not(.flat):disabled {
+  box-shadow: none;
+}
+
+/* Destructive actions get the same press, in the red ink */
+button.destructive-action:not(.flat) {
+  box-shadow: 2px 2px 0 @misprint_offset_soft;
+}
+
+/* Switches: pink when on */
+switch:checked {
+  background-image: none;
+  background-color: @accent_bg_color;
+}
+
+/* Progress: a printed line screen */
+progressbar > trough > progress {
+  background-image: repeating-linear-gradient(135deg,
+      @accent_bg_color 0, @accent_bg_color 6px,
+      @misprint_pink_hi 6px, @misprint_pink_hi 12px);
+}
+scale > trough > highlight {
+  background-image: none;
+  background-color: @accent_bg_color;
+}
+
+/* Selected rows in sidebars: two ink bars, like registration marks */
+.navigation-sidebar row:selected,
+placessidebar row:selected,
+stacksidebar row:selected {
+  color: @window_fg_color;
+  background-color: @misprint_selected_bg;
+  box-shadow: inset 3px 0 @accent_bg_color, inset 6px 0 @misprint_blue;
+}
+
+/* Text selection: the second ink */
+selection,
+entry selection,
+textview text selection {
+  background-color: @misprint_text_selection;
+}

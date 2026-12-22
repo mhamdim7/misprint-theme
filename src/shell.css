@@ -1,0 +1,346 @@
+
+/* ==========================================================================
+   Misprint — signature layer for GNOME Shell
+   Appended after GNOME's own stylesheet (already recolored by build.py:
+   its greys mapped onto paper and stock, its accent turned to fluoro pink).
+
+   The rule of the house: no soft shadows. Where something floats, the
+   second ink shows at a hard offset, as if the sheet slipped in the press.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- top bar
+   A strip of stock with one pink rule printed along its lower edge. */
+#panel {
+  background-color: ${panel_bg};
+  box-shadow: inset 0 -2px 0 0 ${panel_line};
+}
+#panel:overview, #panel.unlock-screen, #panel.login-screen {
+  background-color: transparent;
+  box-shadow: none;
+}
+#panel .panel-button {
+  color: ${panel_fg};
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 100px transparent;
+}
+#panel .panel-button:focus, #panel .panel-button:hover {
+  box-shadow: inset 0 0 0 100px ${panel_hover};
+}
+#panel .panel-button:active, #panel .panel-button:checked {
+  color: ${pink_ink};
+  box-shadow: inset 0 0 0 100px ${pink};
+}
+#panel .panel-button:active:hover, #panel .panel-button:checked:hover {
+  box-shadow: inset 0 0 0 100px ${pink_hi};
+}
+#panel .panel-button#panelActivities .workspace-dot {
+  background-color: ${panel_fg};
+}
+#panel .panel-button#panelActivities .workspace-dot:active {
+  background-color: ${pink};
+}
+#panel .panel-button.clock-display .clock { color: ${panel_fg}; border-radius: 8px; }
+#panel .panel-button.clock-display:focus .clock,
+#panel .panel-button.clock-display:hover .clock {
+  box-shadow: inset 0 0 0 100px ${panel_hover};
+}
+#panel .panel-button.clock-display:active .clock,
+#panel .panel-button.clock-display:checked .clock,
+#panel .panel-button.clock-display:active .clock:hover,
+#panel .panel-button.clock-display:checked .clock:hover {
+  color: ${pink_ink};
+  box-shadow: inset 0 0 0 100px ${pink};
+}
+
+/* ---------------------------------------------------------------- menus */
+.popup-menu { color: ${fg}; }
+.popup-menu-content, .candidate-popup-content {
+  background-color: ${pop_bg};
+  border: 1px solid ${pop_border};
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: 5px 5px 0 0 ${offset_soft};
+}
+.popup-menu-content.bms-popup-blurred { background-color: ${qs_glass}; }
+.popup-menu-item { border-radius: 8px; color: ${fg}; }
+.popup-menu-item:hover, .popup-menu-item:selected, .popup-menu-item:focus {
+  color: ${fg};
+  background-color: ${pink_hover};
+}
+.popup-menu-item:active, .popup-menu-item:active:hover {
+  color: ${fg};
+  background-color: ${pink_press};
+}
+.popup-menu-item:checked {
+  color: ${fg};
+  background-color: ${hover};
+}
+.popup-sub-menu {
+  background-color: ${hover};
+  border-radius: 0 0 8px 8px;
+}
+.popup-separator-menu-item .popup-separator-menu-item-separator {
+  background-color: ${hairline};
+  height: 1px;
+}
+.popup-menu-ornament { color: ${pink}; }
+
+/* ---------------------------------------------------------------- quick settings
+   Type-qualified so this wins over extensions that restyle the same panel. */
+StBoxLayout.quick-settings {
+  background-color: ${qs_bg};
+  border: 1px solid ${pop_border};
+  border-image: none;
+  border-radius: 22px;
+  padding: 14px;
+  box-shadow: 6px 6px 0 0 ${offset_soft};
+}
+StBoxLayout.quick-settings.bms-popup-blurred {
+  background-color: ${qs_glass};
+}
+.quick-settings-grid { spacing-rows: 12px; spacing-columns: 12px; }
+
+.quick-toggle {
+  color: ${fg};
+  background-color: ${tile_bg};
+  box-shadow: inset 0 0 0 1px ${hairline};
+}
+.quick-toggle:hover, .quick-toggle:focus { background-color: ${tile_hover}; }
+.quick-toggle:active { background-color: ${press}; }
+
+/* On: a solid slab of fluoro pink, the blue plate printed a few px off. */
+.quick-toggle:checked, .quick-toggle:checked:focus {
+  color: ${pink_ink};
+  background-color: ${pink};
+  box-shadow: 3px 3px 0 0 ${offset};
+}
+.quick-toggle:checked:hover { background-color: ${pink_hi}; }
+.quick-toggle:checked:active {
+  background-color: ${pink_deep};
+  box-shadow: 1px 1px 0 0 ${offset};
+}
+
+/* Split toggles (Wi-Fi, Bluetooth…): the offset belongs to the whole pill. */
+.quick-toggle-has-menu { border-radius: 999px; }
+.quick-toggle-has-menu:checked { box-shadow: 3px 3px 0 0 ${offset}; }
+.quick-toggle-has-menu .quick-toggle:checked { box-shadow: none; }
+.quick-toggle-has-menu .quick-toggle-menu-button {
+  color: ${fg};
+  background-color: ${tile_bg};
+  box-shadow: inset 0 0 0 1px ${hairline};
+}
+.quick-toggle-has-menu .quick-toggle-menu-button:hover,
+.quick-toggle-has-menu .quick-toggle-menu-button:focus { background-color: ${tile_hover}; }
+.quick-toggle-has-menu .quick-toggle-menu-button:checked,
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:focus,
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:active {
+  color: ${pink_ink};
+  background-color: ${pink};
+  box-shadow: none;
+}
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:hover { background-color: ${pink_hi}; }
+.quick-toggle-has-menu .quick-toggle-separator { background-color: ${hairline}; }
+.quick-toggle-has-menu:checked .quick-toggle-separator { background-color: rgba(0, 0, 0, 0.22); }
+
+.quick-slider .slider-bin { border-radius: 999px; }
+.quick-slider .slider-bin:focus { box-shadow: inset 0 0 0 2px ${blue}; }
+
+/* Expanded sub-panels (network list, Bluetooth devices…) */
+.quick-toggle-menu {
+  background-color: ${pop_bg};
+  border: 1px solid ${pop_border};
+  border-radius: 16px;
+  box-shadow: none;
+}
+.quick-toggle-menu .header .icon {
+  color: ${fg};
+  background-color: ${tile_bg};
+}
+.quick-toggle-menu .header .icon.active {
+  color: ${pink_ink};
+  background-color: ${pink};
+}
+
+/* Battery, screenshot, settings, lock, power */
+.quick-settings-system-item .icon-button,
+.quick-settings .icon-button {
+  color: ${fg};
+  background-color: ${tile_bg};
+  box-shadow: inset 0 0 0 1px ${hairline};
+}
+.quick-settings-system-item .icon-button:hover,
+.quick-settings .icon-button:hover { background-color: ${pink_hover}; }
+.quick-settings-system-item .icon-button:active,
+.quick-settings .icon-button:active { background-color: ${pink_press}; }
+.quick-settings-system-item .power-item { color: ${fg}; }
+
+/* ---------------------------------------------------------------- switches & checks */
+.toggle-switch { background: ${tile_bg}; }
+.toggle-switch:hover { background: ${tile_hover}; }
+.toggle-switch:checked { background: ${pink}; color: ${pink_ink}; }
+.toggle-switch:checked:hover { background: ${pink_hi}; }
+.toggle-switch .handle { background: #FFFEFA; }
+.check-box:checked StIcon { background-color: ${pink}; color: ${pink_ink}; }
+
+/* ---------------------------------------------------------------- calendar & notifications */
+.datemenu-today-button .date-label,
+.datemenu-today-button .day-label { color: ${fg}; }
+.calendar .calendar-day:hover, .calendar .calendar-day:focus { background-color: ${pink_hover}; }
+.calendar .calendar-today, .calendar .calendar-today:selected {
+  color: ${pink_ink};
+  background-color: ${pink};
+  font-weight: bold;
+  box-shadow: 2px 2px 0 0 ${offset};
+}
+.calendar .calendar-today:hover { background-color: ${pink_hi}; }
+.calendar .calendar-day:selected { background-color: ${blue_soft}; color: ${fg}; }
+
+.events-button, .world-clocks-button, .weather-button, .message {
+  background-color: ${card_bg};
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px ${hairline};
+}
+.events-button:hover, .world-clocks-button:hover, .weather-button:hover, .message:hover {
+  background-color: ${card_hover};
+}
+.message .message-box .message-content .message-title { color: ${fg}; }
+
+.notification-banner {
+  background-color: ${pop_bg};
+  border: 1px solid ${pop_border};
+  border-radius: 14px;
+  box-shadow: 5px 5px 0 0 ${offset_soft};
+}
+.notification-banner:hover { background-color: ${pop_bg}; }
+
+/* ---------------------------------------------------------------- dialogs */
+.modal-dialog {
+  background-color: ${pop_bg};
+  border: 1px solid ${pop_border};
+  border-radius: 20px;
+  color: ${fg};
+  box-shadow: 8px 8px 0 0 ${offset_soft};
+}
+.modal-dialog .modal-dialog-button-box { border-radius: 0 0 20px 20px; }
+.modal-dialog .modal-dialog-button-box .modal-dialog-button { color: ${fg}; }
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:hover,
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:focus { background-color: ${pink_hover}; }
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:active { background-color: ${pink_press}; }
+
+/* ---------------------------------------------------------------- OSD & switchers */
+.osd-window {
+  background-color: ${osd_bg};
+  border: 1px solid ${pop_border};
+  color: ${fg};
+  box-shadow: 4px 4px 0 0 ${offset_soft};
+}
+.osd-window .level { -barlevel-active-background-color: ${pink}; }
+
+.switcher-list, .workspace-switcher {
+  background-color: ${pop_bg};
+  border: 1px solid ${pop_border};
+  border-radius: 20px;
+  box-shadow: 6px 6px 0 0 ${offset_soft};
+}
+.switcher-list .item-box { border-radius: 12px; }
+.switcher-list .item-box:hover { background-color: ${hover}; }
+.switcher-list .item-box:selected,
+.switcher-list .item-box:selected:hover,
+.switcher-list .item-box:highlighted {
+  background-color: ${pink_hover};
+  box-shadow: inset 0 0 0 2px ${pink};
+}
+.ws-switcher-indicator:active { background-color: ${pink}; }
+
+/* ---------------------------------------------------------------- overview */
+.search-entry {
+  color: ${overview_text};
+  background-color: ${entry_bg};
+  border: 1px solid ${hairline};
+  border-radius: 12px;
+}
+.search-entry:hover { background-color: ${tile_hover}; }
+.search-entry:focus {
+  border-color: ${pink};
+  box-shadow: 3px 3px 0 0 ${offset};
+}
+.search-entry .search-entry-icon { color: ${pink}; }
+
+.overview-tile, .grid-search-result { border-radius: 18px; }
+.overview-tile:hover, .grid-search-result:hover,
+.overview-tile:focus, .grid-search-result:focus { background-color: ${tile_hover}; }
+.overview-tile:selected, .grid-search-result:selected,
+.overview-tile:highlighted, .grid-search-result:highlighted,
+.overview-tile:checked, .grid-search-result:checked {
+  background-color: ${pink_hover};
+  box-shadow: inset 0 0 0 2px ${pink};
+}
+.app-grid-running-dot { background-color: ${pink}; }
+/* Inactive dots are dimmed by GNOME through opacity, so all can be pink. */
+.page-indicator .page-indicator-icon { background-color: ${pink}; }
+
+.app-folder-dialog {
+  background-color: ${pop_bg};
+  border: 1px solid ${pop_border};
+  border-radius: 24px;
+  box-shadow: 8px 8px 0 0 ${offset_soft};
+}
+.app-folder-dialog .folder-name-container .folder-name-entry { border-radius: 10px; }
+
+.workspace-thumbnail-indicator {
+  border: 3px solid ${pink};
+  border-radius: 10px;
+}
+.window-caption {
+  color: ${fg};
+  background-color: ${pop_bg};
+  border: 1px solid ${pop_border};
+  border-radius: 8px;
+}
+.window-close {
+  color: ${pink_ink};
+  background-color: ${pink};
+}
+.window-close:hover { background-color: ${pink_hi}; }
+
+.dash-background {
+  background-color: ${dock_bg};
+  border: 1px solid ${dock_border};
+  border-radius: 22px;
+  box-shadow: 4px 4px 0 0 ${offset_soft};
+}
+.dash-label {
+  color: ${fg};
+  background-color: ${pop_bg};
+  border: 1px solid ${pop_border};
+  border-radius: 8px;
+}
+
+/* ---------------------------------------------------------------- lock screen */
+.unlock-dialog-clock-time { font-weight: 800; }
+.unlock-dialog .user-widget .user-widget-label { color: #FFFFFF; }
+
+/* ---------------------------------------------------------------- scrollbars */
+StScrollBar > .vhandle, StScrollBar > .hhandle { background-color: ${tile_hover}; }
+StScrollBar > .vhandle:hover, StScrollBar > .hhandle:hover { background-color: ${pink}; }
+
+/* ---------------------------------------------------------------- Magnify Dock
+   Type-qualified to outrank the dock's own stylesheet. */
+StWidget.magnify-dock-background,
+.magnify-dock-dark StWidget.magnify-dock-background {
+  background-color: ${dock_bg};
+  border: 1px solid ${dock_border};
+  border-radius: 22px;
+  box-shadow: 4px 4px 0 0 ${offset_soft};
+}
+StWidget.magnify-dock-dot,
+.magnify-dock-dark StWidget.magnify-dock-dot { background-color: ${pink}; }
+StWidget.magnify-dock-separator,
+.magnify-dock-dark StWidget.magnify-dock-separator { background-color: ${hairline}; }
+StLabel.magnify-dock-tooltip,
+StLabel.magnify-dock-tooltip.magnify-dock-dark {
+  color: ${fg};
+  background-color: ${pop_bg};
+  border: 1px solid ${pop_border};
+  border-radius: 8px;
+}
